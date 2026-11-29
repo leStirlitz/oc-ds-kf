@@ -121,11 +121,29 @@ The Disclaimer of Opinion in 2023 is correctly surfaced — this is the most imp
 
 Correctly characterises a healthy, growing company and surfaces the settled litigation without overstating it as a risk.
 
+### 3d. v1 vs v2 comparison (2 companies)
+
+API rate-limiting and context-window constraints on `openai/gpt-oss-120b` prevented a complete 50-company v2 run. The 2 complete v2 summaries available allow a direct comparison.
+
+**SYN-000029 (Unity Global Trading) — a clean, slow-growing retail firm:**
+
+v1 (minimal prompt):
+> *Unity Global Trading Sdn. Bhd. – Active retail firm (textiles & baju kurung) incorporated in 2018 with RM 250k share capital. Revenue has risen ~4% from RM 5.13m (2022) to RM 5.35m (2024), but net margins are thin (≈2%) and free-cash-flow remains negative each year. Leverage is low (≈0.8×) and interest coverage stays above 2×; audits are unqualified and there is no litigation. Ownership is concentrated (58.2% held by a single individual) and the board has five directors. Potential red flag: persistent negative cash flow despite modest profit.*
+
+v2 (rubric-guided, compact fact sheet):
+> *Unity Global Trading Sdn. Bhd. is a Selangor‑based retailer of textiles and baju kurung. 2024 revenue reached RM 5.35 million, reflecting a 4% increase over the past three years. Net profit of RM 96,805 yields a 1.8% margin, and the firm carries 0.8× leverage. The top shareholder owns 58% of the equity, and the board comprises five directors. No red flags: audit unqualified, no litigation, no sustained losses, negative equity, or high leverage.*
+
+**Observations:**
+- v2 correctly names the state (Selangor) — v1 omits it, which explains the `state_mentioned` failures in the fact-check
+- v2 is more concise and uses consistent ordering (what, scale, profitability, ownership, red flags)
+- v2 missed the negative FCF signal — the compact fact sheet omits FCF to stay within the model's context budget; this is the main trade-off of the compact approach
+- Both versions correctly identify this as a low-risk company with thin margins
+
 ### 3d. Known limitations
 
-- **6/50 empty summaries** from rate-limit transients — not a prompt or data failure
-- **~20% exceed 100 words** — the model interprets the word limit as a soft constraint
-- **State naming** — some summaries omit the state when the city is prominent (e.g., "Kuala Lumpur" is mentioned but "state: Kuala Lumpur" is redundant to a Malaysian reader, so the check underestimates accuracy)
+- **6/50 empty summaries** from API rate-limit transients — not a prompt or data failure; the same companies would succeed on retry
+- **State naming** — 36% of v1 summaries omit the state; the v2 rubric addresses this directly
+- **v2 partial run** — `openai/gpt-oss-120b` on Groq has an undocumented context window that causes some prompts to fail silently (`finish_reason=length` with empty content); 2 of 50 companies succeeded with a confirmed configuration (no `max_tokens` cap). A full 50-company v2 run would require either a model with explicit documentation of its context limit, or a reduced prompt that reliably stays under any plausible limit.
 
 ---
 

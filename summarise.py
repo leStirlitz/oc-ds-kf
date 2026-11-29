@@ -288,8 +288,8 @@ def call_api(api_key: str, prompt: str, retries: int = 4) -> str:
             {"role": "system", "content": SYSTEM_INSTRUCTION},
             {"role": "user", "content": prompt},
         ],
-        "max_tokens": 200,
-        "temperature": 0.3,  # low temperature = more consistent, factual output
+        "max_tokens": 300,
+        "temperature": 0.3,
     }
 
     for attempt in range(1, retries + 1):
@@ -366,17 +366,15 @@ def run(version: str, dry_run: bool = False) -> None:
 
     api_key = ""
     if not dry_run:
-        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-        # Fallback: read from local .api_key file (dev convenience)
+        # Prefer the .api_key file (Groq key); fall back to GROQ_API_KEY env var
+        key_file = pathlib.Path(".api_key")
+        if key_file.exists():
+            api_key = key_file.read_text(encoding="utf-8").strip()
         if not api_key:
-            key_file = pathlib.Path(".api_key")
-            if key_file.exists():
-                api_key = key_file.read_text(encoding="utf-8").strip()
+            api_key = os.environ.get("GROQ_API_KEY", "").strip()
         if not api_key:
             raise EnvironmentError(
-                "Set the GEMINI_API_KEY environment variable before running.\n"
-                "  Windows:  $env:GEMINI_API_KEY = 'AIza...'\n"
-                "  Linux:    export GEMINI_API_KEY='AIza...'"
+                "Put the Groq API key in .api_key or set GROQ_API_KEY."
             )
 
     companies = load_companies()
