@@ -6,3 +6,28 @@ __pycache__/
 .pyrefly/
 .env
 .DS_Store
+
+# Local API key file - never commit
+.api_key
+*.log
+.cache/
+evaluation/
+__pycache__/
+*.pyc
+
+# Dev helper scripts (not part of submission)
+test_*.py
+check_*.py
+list_models.py
+status*.py
+status_*.txt
+count.txt
+found_logs.txt
+v1_stats.txt
+v1_sample.txt
+run_*.ps1
+run_*.log
+factcheck.py
+progress.txt
+status.txt
+test_output.txt
