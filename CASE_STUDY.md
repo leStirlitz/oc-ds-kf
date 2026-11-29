@@ -18,7 +18,7 @@ For this particular use case, **red flags deserve explicit mention**. A clean co
 
 ---
 
-## 2. What I built
+## 2. What you built
 
 ### Architecture
 
@@ -69,7 +69,7 @@ Selected `openai/gpt-oss-120b` on Groq (from their quickstart) after testing sev
 
 ---
 
-## 3. How I know whether it's good
+## 3. How you know whether it's good
 
 ### 3a. Summary statistics (v1, 50 companies)
 
@@ -147,7 +147,7 @@ v2 (rubric-guided, compact fact sheet):
 
 ---
 
-## 4. What I'd do next, and how I'd keep improving it
+## 4. What you'd do next, and how you'd keep improving it
 
 ### Immediate improvements
 
